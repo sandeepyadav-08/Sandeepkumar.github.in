@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
 
 
 # Locate the cleaned dataset created by the Pandas project
@@ -26,6 +27,13 @@ if data.empty:
     raise ValueError("The cleaned dataset is empty.")
 
 
+# Format monetary axis values in lakhs without changing the original data.
+def format_lakh_axis(ax, dimension="y"):
+    formatter = FuncFormatter(lambda value, position: f"₹{value / 100000:.1f}L")
+    target_axis = ax.xaxis if dimension == "x" else ax.yaxis
+    target_axis.set_major_formatter(formatter)
+
+
 # Category-wise Sales
 
 category_sales = data.groupby("Category")["Sales"].sum().sort_values(ascending=False)
@@ -41,6 +49,7 @@ plt.ylabel("Total Sales (₹)")
 plt.bar_label(bars, labels=[f"₹{v/100000:.2f}L" for v in category_sales.values], padding=3)
 plt.xticks(rotation=15)
 plt.grid(axis="y", linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca())
 plt.tight_layout()
 plt.show()
 
@@ -60,6 +69,7 @@ plt.ylabel("Total Sales (₹)")
 plt.bar_label(bars, labels=[f"₹{v/100000:.2f}L" for v in payment_sales.values], padding=3)
 plt.xticks(rotation=15)
 plt.grid(axis="y", linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca())
 plt.tight_layout()
 plt.show()
 
@@ -75,6 +85,7 @@ plt.title("Unit Price vs Sales Analysis", fontsize=16, fontweight="bold")
 plt.xlabel("Unit Price (₹)")
 plt.ylabel("Sales (₹)")
 plt.grid(linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca())
 plt.tight_layout()
 plt.show()
 
@@ -90,6 +101,7 @@ plt.title("Profit Distribution Analysis", fontsize=16, fontweight="bold")
 plt.xlabel("Profit (₹)")
 plt.ylabel("Number of Orders")
 plt.grid(axis="y", linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca(), "x")
 plt.tight_layout()
 plt.show()
 
@@ -112,6 +124,7 @@ plt.xlabel("Month")
 plt.ylabel("Total Sales (₹)")
 plt.xticks(rotation=45)
 plt.grid(linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca())
 plt.tight_layout()
 plt.show()
 
@@ -134,6 +147,7 @@ plt.ylabel("Amount (₹)")
 plt.xticks(rotation=45)
 plt.legend()
 plt.grid(linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca())
 plt.tight_layout()
 plt.show()
 
@@ -152,6 +166,7 @@ plt.xlabel("Total Sales (₹)")
 plt.ylabel("Product")
 plt.bar_label(bars, labels=[f"₹{v/100000:.2f}L" for v in top_products.values], padding=3)
 plt.grid(axis="x", linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca(), "x")
 plt.tight_layout()
 plt.show()
 
@@ -171,6 +186,7 @@ plt.ylabel("Total Profit (₹)")
 plt.bar_label(bars, labels=[f"₹{v/100000:.2f}L" for v in category_profit.values], padding=3)
 plt.xticks(rotation=15)
 plt.grid(axis="y", linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca())
 plt.tight_layout()
 plt.show()
 
@@ -189,6 +205,7 @@ ax.set_xlabel("Product Category")
 ax.set_ylabel("Amount (₹)")
 ax.legend(["Sales", "Profit"])
 ax.grid(axis="y", linestyle="--", alpha=0.3)
+format_lakh_axis(ax)
 plt.xticks(rotation=15)
 plt.tight_layout()
 plt.show()
@@ -232,6 +249,7 @@ plt.xlabel("Total Sales (₹)")
 plt.ylabel("City")
 plt.bar_label(bars, labels=[f"₹{v/100000:.2f}L" for v in top_cities.values], padding=3)
 plt.grid(axis="x", linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca(), "x")
 plt.tight_layout()
 plt.show()
 
@@ -251,6 +269,7 @@ plt.ylabel("Total Sales (₹)")
 plt.bar_label(bars, labels=[f"₹{v/100000:.2f}L" for v in channel_sales.values], padding=3)
 plt.xticks(rotation=15)
 plt.grid(axis="y", linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca())
 plt.tight_layout()
 plt.show()
 
@@ -270,6 +289,7 @@ plt.ylabel("Total Sales (₹)")
 plt.bar_label(bars, labels=[f"₹{v/100000:.2f}L" for v in segment_sales.values], padding=3)
 plt.xticks(rotation=15)
 plt.grid(axis="y", linestyle="--", alpha=0.3)
+format_lakh_axis(plt.gca())
 plt.tight_layout()
 plt.show()
 
