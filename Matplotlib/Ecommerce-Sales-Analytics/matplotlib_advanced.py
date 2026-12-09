@@ -26,6 +26,52 @@ data = pd.read_excel(cleaned_file)
 if data.empty:
     raise ValueError("The cleaned dataset is empty.")
 
+# Validate columns required by the analysis before creating charts.
+required_columns = [
+    "Category",
+    "Payment_Mode",
+    "Unit_Price",
+    "Sales",
+    "Profit",
+    "Order_Date",
+    "Product",
+    "City",
+    "Sales_Channel",
+    "Customer_Segment",
+    "Order_Status",
+]
+missing_columns = sorted(set(required_columns) - set(data.columns))
+
+if missing_columns:
+    raise ValueError(
+        "The cleaned dataset is missing required columns: "
+        + ", ".join(missing_columns)
+    )
+
+# Validate numeric fields without changing their original values.
+numeric_columns = ["Unit_Price", "Sales", "Profit"]
+non_numeric_columns = [
+    column for column in numeric_columns
+    if not pd.api.types.is_numeric_dtype(data[column])
+]
+
+if non_numeric_columns:
+    raise TypeError(
+        "These columns must contain numeric values: "
+        + ", ".join(non_numeric_columns)
+    )
+
+# Validate dates and report invalid rows clearly.
+parsed_dates = pd.to_datetime(data["Order_Date"], errors="coerce")
+
+if parsed_dates.isna().any():
+    invalid_count = int(parsed_dates.isna().sum())
+    raise ValueError(
+        f"Order_Date contains {invalid_count} missing or invalid date values."
+    )
+
+data["Order_Date"] = parsed_dates
+
 
 # Format monetary axis values in lakhs without changing the original data.
 def format_lakh_axis(ax, dimension="y"):
