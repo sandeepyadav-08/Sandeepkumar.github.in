@@ -152,8 +152,6 @@ plt.show()
 
 # Monthly Sales Trend
 
-data["Order_Date"] = pd.to_datetime(data["Order_Date"])
-
 monthly_sales = data.groupby(
     data["Order_Date"].dt.to_period("M")
 )["Sales"].sum()
