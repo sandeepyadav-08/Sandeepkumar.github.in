@@ -1,7 +1,19 @@
+from pathlib import Path
+
 import pandas as pd
 
-# Load cleaned dataset
-data = pd.read_excel("Ecommerce_Sales_Analytics_Cleaned.xlsx")
+
+# Load the cleaned dataset from the project folder
+project_dir = Path(__file__).resolve().parent
+cleaned_file = project_dir / "Ecommerce_Sales_Analytics_Cleaned.xlsx"
+
+if not cleaned_file.exists():
+    raise FileNotFoundError(
+        f"Cleaned dataset not found: {cleaned_file}\n"
+        "Run 'proper project pandas.py' first to create the cleaned dataset."
+    )
+
+data = pd.read_excel(cleaned_file)
 
 # Check the data
 print(data.head())
@@ -150,22 +162,6 @@ category_analysis["Profit_Margin"] = (
     / category_analysis["Net_Sales"]
 ) * 100
 
-print(category_analysis)
-
-# ==========================================
-# STEP 26: Category-wise Profit Margin
-# ==========================================
-
-# Calculate total Net Sales and Profit for each category
-category_analysis = data.groupby("Category")[["Net_Sales", "Profit"]].sum()
-
-# Calculate profit margin for each category
-category_analysis["Profit_Margin"] = (
-    category_analysis["Profit"] /
-    category_analysis["Net_Sales"]
-) * 100
-
-# Display category-wise profit margin
 print(category_analysis)
 
 # STEP 27: Customer Segment-wise Profit
