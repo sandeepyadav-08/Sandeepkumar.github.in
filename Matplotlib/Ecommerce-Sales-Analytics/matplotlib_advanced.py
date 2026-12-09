@@ -83,9 +83,8 @@ plt.scatter(data["Unit_Price"], data["Sales"], color="royalblue", alpha=0.5)
 
 plt.title("Unit Price vs Sales Analysis", fontsize=16, fontweight="bold")
 plt.xlabel("Unit Price (₹)")
-plt.ylabel("Sales (₹)")
+plt.ylabel("Sales per Order (₹)")
 plt.grid(linestyle="--", alpha=0.3)
-format_lakh_axis(plt.gca())
 plt.tight_layout()
 plt.show()
 
@@ -98,10 +97,9 @@ print(data["Profit"].describe())
 plt.hist(data["Profit"], bins=30, color="darkorange", edgecolor="black", alpha=0.8)
 
 plt.title("Profit Distribution Analysis", fontsize=16, fontweight="bold")
-plt.xlabel("Profit (₹)")
+plt.xlabel("Profit per Order (₹)")
 plt.ylabel("Number of Orders")
 plt.grid(axis="y", linestyle="--", alpha=0.3)
-format_lakh_axis(plt.gca(), "x")
 plt.tight_layout()
 plt.show()
 
