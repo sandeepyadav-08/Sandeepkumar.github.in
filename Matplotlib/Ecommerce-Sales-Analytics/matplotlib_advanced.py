@@ -1,8 +1,29 @@
+from pathlib import Path
+
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# Load cleaned dataset (keep the Excel file in this script's working directory)
-data = pd.read_excel("Ecommerce_Sales_Analytics_Cleaned.xlsx")
+
+# Locate the cleaned dataset created by the Pandas project
+project_root = Path(__file__).resolve().parents[2]
+cleaned_file = (
+    project_root
+    / "Pandas"
+    / "Ecommerce-Sales-Analytics"
+    / "Ecommerce_Sales_Analytics_Cleaned.xlsx"
+)
+
+if not cleaned_file.exists():
+    raise FileNotFoundError(
+        f"Cleaned dataset not found: {cleaned_file}\n"
+        "Run the Pandas cleaning script first to generate "
+        "'Ecommerce_Sales_Analytics_Cleaned.xlsx'."
+    )
+
+data = pd.read_excel(cleaned_file)
+
+if data.empty:
+    raise ValueError("The cleaned dataset is empty.")
 
 
 # Category-wise Sales
