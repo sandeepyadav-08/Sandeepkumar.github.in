@@ -25,6 +25,52 @@ data = pd.read_excel(cleaned_file)
 if data.empty:
     raise ValueError("The cleaned dataset is empty.")
 
+# Validate columns required by the normal analysis.
+required_columns = [
+    "Category",
+    "Payment_Mode",
+    "Unit_Price",
+    "Sales",
+    "Profit",
+    "Order_Date",
+    "Product",
+    "City",
+    "Sales_Channel",
+    "Customer_Segment",
+    "Order_Status",
+]
+missing_columns = sorted(set(required_columns) - set(data.columns))
+
+if missing_columns:
+    raise ValueError(
+        "The cleaned dataset is missing required columns: "
+        + ", ".join(missing_columns)
+    )
+
+# Confirm that chart measures contain numeric values.
+numeric_columns = ["Unit_Price", "Sales", "Profit"]
+non_numeric_columns = [
+    column for column in numeric_columns
+    if not pd.api.types.is_numeric_dtype(data[column])
+]
+
+if non_numeric_columns:
+    raise TypeError(
+        "These columns must contain numeric values: "
+        + ", ".join(non_numeric_columns)
+    )
+
+# Parse dates once and stop with a clear message if any are invalid.
+parsed_dates = pd.to_datetime(data["Order_Date"], errors="coerce")
+
+if parsed_dates.isna().any():
+    invalid_count = int(parsed_dates.isna().sum())
+    raise ValueError(
+        f"Order_Date contains {invalid_count} missing or invalid date values."
+    )
+
+data["Order_Date"] = parsed_dates
+
 
 # Category-wise Sales
 
@@ -87,8 +133,6 @@ plt.show()
 
 
 # Monthly Sales Trend
-
-data["Order_Date"] = pd.to_datetime(data["Order_Date"])
 
 monthly_sales = data.groupby(
     data["Order_Date"].dt.to_period("M")
