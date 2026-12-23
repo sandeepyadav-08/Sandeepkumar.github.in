@@ -1,6 +1,6 @@
 -- QUERY 1: Overall Business Summary
 SELECT
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Sales) AS Total_Sales,
     SUM(Net_Sales) AS Total_Net_Sales,
     SUM(Profit) AS Total_Profit
@@ -11,7 +11,7 @@ FROM ecommerce_sales_analytics_cleaned;
 -- QUERY 2: Category-wise Sales and Profit
 SELECT
     Category AS Category_Name,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Quantity) AS Total_Quantity,
     SUM(Sales) AS Total_Sales,
     SUM(Net_Sales) AS Total_Net_Sales,
@@ -25,7 +25,7 @@ ORDER BY Total_Sales DESC;
 -- QUERY 3: City-wise Sales and Profit
 SELECT
     City,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Quantity) AS Total_Quantity,
     SUM(Sales) AS Total_Sales,
     SUM(Net_Sales) AS Total_Net_Sales,
@@ -41,7 +41,7 @@ SELECT
     YEAR(Order_Date) AS Order_Year,
     MONTH(Order_Date) AS Order_Month,
     MONTHNAME(Order_Date) AS Month_Name,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Sales) AS Total_Sales,
     SUM(Net_Sales) AS Total_Net_Sales,
     SUM(Profit) AS Total_Profit
@@ -59,7 +59,7 @@ ORDER BY
 -- QUERY 5: Customer Segment Analysis
 SELECT
     Customer_Segment,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     COUNT(DISTINCT Customer_ID) AS Unique_Customers,
     SUM(Quantity) AS Total_Quantity,
     SUM(Sales) AS Total_Sales,
@@ -74,7 +74,7 @@ ORDER BY Total_Sales DESC;
 -- QUERY 6: Payment Mode Analysis
 SELECT
     Payment_Mode,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     COUNT(DISTINCT Customer_ID) AS Unique_Customers,
     SUM(Sales) AS Total_Sales,
     SUM(Net_Sales) AS Total_Net_Sales,
@@ -88,7 +88,7 @@ ORDER BY Total_Sales DESC;
 -- QUERY 7: Order Status Analysis
 SELECT
     Order_Status,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Quantity) AS Total_Quantity,
     SUM(Sales) AS Total_Sales,
     SUM(Net_Sales) AS Total_Net_Sales,
@@ -102,7 +102,7 @@ ORDER BY Total_Orders DESC;
 -- QUERY 8: Top 10 Products by Sales
 SELECT
     Product,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Quantity) AS Total_Quantity,
     SUM(Sales) AS Total_Sales,
     SUM(Net_Sales) AS Total_Net_Sales,
@@ -118,7 +118,7 @@ LIMIT 10;
 SELECT
     Customer_ID,
     Customer_Name,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Quantity) AS Total_Quantity,
     SUM(Sales) AS Total_Sales,
     SUM(Net_Sales) AS Total_Net_Sales,
@@ -147,7 +147,7 @@ FROM ecommerce_sales_analytics_cleaned;
 -- QUERY 11: Sales Channel Analysis
 SELECT
     Sales_Channel,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     COUNT(DISTINCT Customer_ID) AS Unique_Customers,
     SUM(Quantity) AS Total_Quantity,
     SUM(Sales) AS Total_Sales,
@@ -162,7 +162,7 @@ ORDER BY Total_Sales DESC;
 -- QUERY 12: Discount Analysis
 SELECT
     Discount,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Sales) AS Total_Sales,
     SUM(Discount_Amount) AS Total_Discount,
     SUM(Net_Sales) AS Total_Net_Sales,
@@ -176,7 +176,7 @@ ORDER BY Discount;
 -- QUERY 13: Categories with Sales Above 2,500,000
 SELECT
     Category,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Sales) AS Total_Sales,
     SUM(Net_Sales) AS Total_Net_Sales,
     SUM(Profit) AS Total_Profit
@@ -230,7 +230,7 @@ ORDER BY Total_Net_Sales DESC;
 -- QUERY 16: Order Status Performance Classification
 SELECT
     Order_Status,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Sales) AS Total_Sales,
     SUM(Net_Sales) AS Total_Net_Sales,
     SUM(Profit) AS Total_Profit,
@@ -250,7 +250,7 @@ ORDER BY Total_Orders DESC;
 SELECT
     Customer_ID,
     Customer_Name,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Net_Sales) AS Total_Net_Sales,
     SUM(Profit) AS Total_Profit
 FROM ecommerce_sales_analytics_cleaned
@@ -488,14 +488,14 @@ ORDER BY
 SELECT
     Customer_ID,
     Customer_Name,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Net_Sales) AS Total_Net_Sales,
     SUM(Profit) AS Total_Profit
 FROM ecommerce_sales_analytics_cleaned
 GROUP BY
     Customer_ID,
     Customer_Name
-HAVING COUNT(`ï»¿Order_ID`) > 1
+HAVING COUNT(Order_ID) > 1
 ORDER BY Total_Orders DESC;
 
 
@@ -521,7 +521,7 @@ SELECT
 FROM (
     SELECT
         Customer_ID,
-        COUNT(`ï»¿Order_ID`) AS Total_Orders
+        COUNT(Order_ID) AS Total_Orders
     FROM ecommerce_sales_analytics_cleaned
     GROUP BY Customer_ID
 ) AS Customer_Order_Count;
@@ -532,7 +532,7 @@ FROM (
 SELECT
     Customer_ID,
     Customer_Name,
-    COUNT(`ï»¿Order_ID`) AS Total_Orders,
+    COUNT(Order_ID) AS Total_Orders,
     SUM(Net_Sales) AS Customer_Lifetime_Sales,
     SUM(Profit) AS Customer_Lifetime_Profit
 FROM ecommerce_sales_analytics_cleaned
