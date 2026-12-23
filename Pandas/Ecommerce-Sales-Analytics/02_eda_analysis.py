@@ -1,19 +1,10 @@
-from pathlib import Path
-
 import pandas as pd
 
 
-# Load the cleaned dataset from the project folder
-project_dir = Path(__file__).resolve().parent
-cleaned_file = project_dir / "Ecommerce_Sales_Analytics_Cleaned.xlsx"
-
-if not cleaned_file.exists():
-    raise FileNotFoundError(
-        f"Cleaned dataset not found: {cleaned_file}\n"
-        "Run 'proper project pandas.py' first to create the cleaned dataset."
-    )
-
-data = pd.read_excel(cleaned_file)
+# Load the cleaned dataset from Downloads folder
+data = pd.read_excel(
+    r"C:\Users\PC\Downloads\Ecommerce_Sales_Analytics_Cleaned.xlsx"
+)
 
 # Check the data
 print(data.head())
