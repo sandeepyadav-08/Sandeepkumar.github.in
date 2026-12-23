@@ -1,23 +1,11 @@
 # Import required libraries
-from pathlib import Path
-
 import pandas as pd
 
 
-# Get the folder where this Python script is saved
-project_dir = Path(__file__).resolve().parent
-
-# Load the raw dataset from the project folder
-raw_file = project_dir / "Ecommerce_Sales_Analytics_Raw_Data.xlsx"
-
-if not raw_file.exists():
-    raise FileNotFoundError(
-        f"Raw dataset not found: {raw_file}\n"
-        "Place 'Ecommerce_Sales_Analytics_Raw_Data.xlsx' "
-        "in the same folder as this script."
-    )
-
-data = pd.read_excel(raw_file)
+# Load the raw dataset from Downloads folder
+data = pd.read_excel(
+    r"C:\Users\PC\Downloads\Ecommerce_Sales_Analytics_Raw_Data.xlsx"
+)
 
 
 # Check first few rows
@@ -167,6 +155,6 @@ data.drop(
 
 # Save cleaned dataset
 data.to_excel(
-    project_dir / "Ecommerce_Sales_Analytics_Cleaned.xlsx",
+    r"C:\Users\PC\Downloads\Ecommerce_Sales_Analytics_Cleaned.xlsx",
     index=False
 )
